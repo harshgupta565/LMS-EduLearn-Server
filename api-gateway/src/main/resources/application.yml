@@ -1,0 +1,105 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      mvc:
+        routes:
+          - id: auth-service
+            uri: ${AUTH_SERVICE_URL:http://localhost:8081}
+            predicates:
+              - Path=/api/auth/**
+
+          - id: course-service
+            uri: ${COURSE_SERVICE_URL:http://localhost:8082}
+            predicates:
+              - Path=/api/courses/**
+
+          - id: lesson-service
+            uri: ${LESSON_SERVICE_URL:http://localhost:8083}
+            predicates:
+              - Path=/api/lessons/**
+
+          - id: enrollment-service
+            uri: ${ENROLLMENT_SERVICE_URL:http://localhost:8084}
+            predicates:
+              - Path=/api/enrollments/**
+
+          - id: assessment-quiz
+            uri: ${ASSESSMENT_SERVICE_URL:http://localhost:8085}
+            predicates:
+              - Path=/api/quizzes/**
+
+          - id: assessment-attempt
+            uri: ${ASSESSMENT_SERVICE_URL:http://localhost:8085}
+            predicates:
+              - Path=/api/attempts/**
+
+          - id: payment-service
+            uri: ${PAYMENT_SERVICE_URL:http://localhost:8086}
+            predicates:
+              - Path=/api/payments/**
+
+          - id: progress-service
+            uri: ${PROGRESS_SERVICE_URL:http://localhost:8087}
+            predicates:
+              - Path=/api/progress/**
+
+          - id: discussion-service
+            uri: ${DISCUSSION_SERVICE_URL:http://localhost:8088}
+            predicates:
+              - Path=/api/discussions/**
+
+          - id: notification-service
+            uri: ${NOTIFICATION_SERVICE_URL:http://localhost:8089}
+            predicates:
+              - Path=/api/notifications/**
+
+# Only expose health and info — nothing else
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+jwt:
+  secret: thisismyscret
+
+
+# CORS allowed origins — comma-separated list, set CORS_ALLOWED_ORIGINS env var in prod
+# e.g. CORS_ALLOWED_ORIGINS=https://your-domain.com
+cors:
+  allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    urls:
+      - name: 1. Auth Service
+        url: /api/auth/v3/api-docs
+      - name: 2. Course Service
+        url: /api/courses/v3/api-docs
+      - name: 3. Lesson Service
+        url: /api/lessons/v3/api-docs
+      - name: 4. Enrollment Service
+        url: /api/enrollments/v3/api-docs
+      - name: 5. Assessment Service
+        url: /api/quizzes/v3/api-docs
+      - name: 6. Payment Service
+        url: /api/payments/v3/api-docs
+      - name: 7. Progress Service
+        url: /api/progress/v3/api-docs
+      - name: 8. Discussion Service
+        url: /api/discussions/v3/api-docs
+      - name: 9. Notification Service
+        url: /api/notifications/v3/api-docs
+
+logging:
+  level:
+    org.springframework.cloud.gateway: INFO
